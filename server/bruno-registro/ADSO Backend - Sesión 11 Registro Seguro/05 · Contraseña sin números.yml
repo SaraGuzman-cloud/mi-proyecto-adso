@@ -1,0 +1,23 @@
+info:
+  name: 05 · Contraseña sin números
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{localURL}}/api/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "letras.s11@example.com",
+        "password": "solamenteletras"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

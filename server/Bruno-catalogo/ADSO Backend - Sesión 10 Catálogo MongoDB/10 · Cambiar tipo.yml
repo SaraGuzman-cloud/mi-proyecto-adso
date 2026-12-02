@@ -1,7 +1,7 @@
 info:
   name: 10 · Cambiar tipo
   type: http
-  seq: 1
+  seq: 10
 
 http:
   method: PATCH

@@ -1,7 +1,7 @@
 info:
   name: 08 · Listado admin de borradores
   type: http
-  seq: 1
+  seq: 8
 
 http:
   method: GET

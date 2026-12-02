@@ -1,0 +1,23 @@
+info:
+  name: 02 · Mismo correo otra vez
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{localURL}}/api/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "laura.s11@example.com",
+        "password": "OtraClave2026"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

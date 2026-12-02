@@ -1,7 +1,7 @@
 info:
   name: 07 · Código duplicado
   type: http
-  seq: 1
+  seq: 7
 
 http:
   method: POST
