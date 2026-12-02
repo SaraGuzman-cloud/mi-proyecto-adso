@@ -1,11 +1,3 @@
-/**
- * =============================================================================
- * SENA CADPH Garzón · Regional Huila
- * Módulo de Configuración de Variables de Entorno (Fail-Fast)
- * Archivo: server/src/config/environment.js
- * =============================================================================
- */
-
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -34,6 +26,11 @@ export const config = Object.freeze({
   nodeEnv,
   isProduction: nodeEnv === 'production',
 
+  // Sesión 11: las rutas /api/dev/* (sin autenticación) solo existen si se piden
+  // EXPLÍCITAMENTE: NODE_ENV=development escrito en .env (no el valor por defecto)
+  // y ENABLE_DEV_ROUTES=true. Si falta cualquiera de las dos, quedan apagadas.
+  enableDevRoutes: process.env.NODE_ENV === 'development' && process.env.ENABLE_DEV_ROUTES === 'true',
+
   // Único origen autorizado por CORS (el frontend React de la Semana 4)
   clientUrl: process.env.CLIENT_URL,
 
@@ -47,7 +44,8 @@ export const config = Object.freeze({
     max: toInt(process.env.PG_MAX_POOL, 10),                 // Máximo de conexiones físicas abiertas
     idleTimeoutMillis: toInt(process.env.PG_IDLE_TIMEOUT, 30000), // Cierra conexiones ociosas tras 30 s
     connectionTimeoutMillis: 5000,                           // No esperar eternamente por una conexión libre
-    statement_timeout: 5000                                  // Ninguna consulta puede tardar más de 5 s
+    statement_timeout: 5000,                                 // Ninguna consulta puede tardar más de 5 s
+    idle_in_transaction_session_timeout: 10000               // Sesión 11: una transacción abierta y ociosa se corta a los 10 s
   },
 
   // MongoDB Atlas Config
